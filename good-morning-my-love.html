@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4e8">
+  <title>Good Morning, My Love</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 24px 14px;
+      background: radial-gradient(ellipse at top, #fffcef, #f8d7cf);
+      color: #602c37;
+      font-family: Georgia, serif;
+    }
+
+    main {
+      width: min(100%, 580px);
+      overflow: hidden;
+      border: 1px solid #fffaf0;
+      border-radius: 25px;
+      background: #fff7ec;
+      text-align: center;
+      box-shadow: 0 22px 62px #73323c26;
+    }
+
+    .sky {
+      position: relative;
+      height: clamp(215px, 43vw, 320px);
+      overflow: hidden;
+      background: linear-gradient(#392952, #955b80 57%, #eea68f);
+    }
+
+    .dawn {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#e999ad, #fac0a6 49%, #ffe5a7);
+      opacity: 0;
+      transition: opacity 1.3s;
+    }
+
+    .sun {
+      position: absolute;
+      left: 50%;
+      bottom: 16%;
+      width: clamp(91px, 23%, 138px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 36%, #fffde2, #ffe29b 63%, #ffc77d);
+      box-shadow: 0 0 70px 26px #fff0a58c;
+      transform: translate(-50%, 110%);
+      transition: transform 1.45s cubic-bezier(.22, .66, .34, 1);
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -24%;
+      width: 72%;
+      height: 49%;
+      border-radius: 55% 70% 0 0;
+      transition: background-color 1.3s;
+    }
+
+    .hill.left {
+      left: -12%;
+      background: #875576;
+      transform: rotate(12deg);
+    }
+
+    .hill.right {
+      right: -14%;
+      background: #714563;
+      transform: rotate(-16deg);
+    }
+
+    .hill.front {
+      bottom: -15%;
+      left: -12%;
+      width: 118%;
+      height: 26%;
+      background: #583954;
+      transform: rotate(-5deg);
+    }
+
+    .star, .heart {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--size);
+    }
+
+    .star {
+      color: #ffeed1;
+      transition: opacity .65s;
+    }
+
+    .heart {
+      color: #9a345e;
+      opacity: 0;
+    }
+
+    .awake .dawn { opacity: 1; }
+    .awake .sun { transform: translate(-50%, -15%); }
+    .awake .star { opacity: 0; }
+    .awake .hill.left { background: #d57b93; }
+    .awake .hill.right { background: #ba6586; }
+    .awake .hill.front { background: #934768; }
+    .awake .heart { animation: float-in 1.4s var(--delay) ease-out both; }
+
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: .85; transform: translateY(0); }
+    }
+
+    .content { padding: 25px 18px 28px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 8vw, 63px);
+      font-weight: normal;
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+
+    h1 em { display: block; color: #a3425d; }
+
+    button {
+      font: 600 14px system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    button:focus-visible, .message:focus-visible {
+      outline: 3px solid #80344c;
+      outline-offset: 4px;
+    }
+
+    .reveal {
+      margin-top: 23px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #8f3752;
+      color: #fff9ee;
+    }
+
+    .reveal:hover { background: #72263e; }
+    .message { margin-top: 18px; }
+    .message:not([hidden]) { animation: arrive .65s ease-out both; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish {
+      margin: 0;
+      font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, serif;
+      font-size: clamp(17px, 4.5vw, 22px);
+      line-height: 1.75;
+    }
+
+    .love {
+      margin: 10px 0 0;
+      color: #963754;
+      font-size: clamp(25px, 6vw, 34px);
+      font-style: italic;
+    }
+
+    .replay {
+      margin-top: 10px;
+      padding: 5px;
+      border: 0;
+      background: transparent;
+      color: #793a4b;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="sky" aria-hidden="true">
+      <div class="dawn"></div>
+      <span class="star" style="--x:15%; --y:23%; --size:18px">✦</span>
+      <span class="star" style="--x:37%; --y:14%; --size:13px">✧</span>
+      <span class="star" style="--x:66%; --y:18%; --size:20px">✦</span>
+      <span class="star" style="--x:83%; --y:37%; --size:15px">✧</span>
+
+      <div class="sun"></div>
+      <div class="hill left"></div>
+      <div class="hill right"></div>
+      <div class="hill front"></div>
+
+      <span class="heart" style="--x:16%; --y:43%; --size:24px; --delay:.25s">♡</span>
+      <span class="heart" style="--x:28%; --y:24%; --size:17px; --delay:.5s">♥</span>
+      <span class="heart" style="--x:75%; --y:32%; --size:27px; --delay:.65s">♡</span>
+      <span class="heart" style="--x:85%; --y:48%; --size:15px; --delay:.4s">♥</span>
+    </div>
+
+    <div class="content">
+      <h1>Good morning, <em>my love</em></h1>
+      <button class="reveal" type="button">Tap for your sunrise ☀</button>
+
+      <section class="message" hidden tabindex="-1" aria-label="Your morning message">
+        <p class="wish" lang="mr">
+          सकाळच्या पहिल्या किरणासोबत<br>
+          मला तुझी आठवण आली.<br>
+          आजचा दिवस तुझ्या हसण्याइतकाच<br>
+          सुंदर जावो, प्रिये!
+        </p>
+        <p class="love">I love you Jigu♡</p>
+        <button class="replay" type="button">Replay sunrise</button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const scene = document.querySelector('main');
+    const reveal = document.querySelector('.reveal');
+    const message = document.querySelector('.message');
+    const replay = document.querySelector('.replay');
+
+    reveal.addEventListener('click', () => {
+      scene.classList.add('awake');
+      reveal.hidden = true;
+      message.hidden = false;
+      message.focus();
+    });
+
+    replay.addEventListener('click', () => {
+      scene.classList.remove('awake');
+      message.hidden = true;
+      reveal.hidden = false;
+      reveal.focus();
+    });
+  </script>
+</body>
+</html>
