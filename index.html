@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eee2">
+  <meta name="description" content="Open a digital gift, send a sunrise, or find a little surprise for someone you love.">
+  <title>Little Web Surprises</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #372129;
+      --muted: #6a5057;
+      --paper: #fff9ef;
+      --accent: #913b55;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0%, #f9d9d2, transparent 48%), #f8eee2;
+      color: var(--ink);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+
+    main, footer {
+      width: min(100% - 32px, 1000px);
+      margin-inline: auto;
+    }
+
+    header {
+      padding: clamp(54px, 10vw, 110px) 0 clamp(34px, 6vw, 65px);
+      max-width: 760px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.04;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 104px);
+      letter-spacing: -.065em;
+    }
+
+    h1 em { color: var(--accent); }
+
+    header p {
+      max-width: 38rem;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2.7vw, 20px);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(26px, 4vw, 37px);
+    }
+
+    .collection {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .collection li { display: flex; }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #e7cdc6;
+      border-radius: 20px;
+      background: var(--paper);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px #702a4324;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: clamp(140px, 23vw, 215px);
+      overflow: hidden;
+    }
+
+    .gift-art {
+      background: radial-gradient(ellipse at 51% 70%, #833b56, #401c39);
+      color: #ffadc2;
+    }
+
+    .morning-art {
+      background: linear-gradient(#ec9cae, #f9c2a8 56%, #ffe0a6);
+      color: #8e3b61;
+    }
+
+    .heart {
+      position: absolute;
+      font: 28px Georgia, serif;
+      opacity: .75;
+    }
+
+    .heart.one { left: 19%; top: 27%; rotate: -16deg; }
+    .heart.two { right: 19%; top: 20%; rotate: 14deg; }
+    .heart.three { right: 28%; bottom: 18%; font-size: 19px; }
+
+    .gift-box {
+      position: relative;
+      width: 97px;
+      height: 66px;
+      margin-top: 27px;
+      border-radius: 4px 4px 10px 10px;
+      background: linear-gradient(90deg, #d24c75 41%, #ffda97 41% 59%, #d24c75 59%);
+      box-shadow: 0 14px 27px #290d29a0;
+    }
+
+    .lid {
+      position: absolute;
+      inset: -11px -7px auto;
+      height: 19px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #f07797 42%, #ffe5a9 42% 58%, #f07797 58%);
+      box-shadow: 0 4px 5px #4c153c3d;
+    }
+
+    .lid::before, .lid::after {
+      content: "";
+      position: absolute;
+      bottom: 94%;
+      left: 50%;
+      width: 26px;
+      height: 15px;
+      border: 4px solid #ffe0a0;
+      border-radius: 55% 55% 55% 10%;
+      rotate: -24deg;
+      transform-origin: 0 100%;
+    }
+
+    .lid::after { scale: -1 1; rotate: 24deg; }
+
+    .sun {
+      width: 83px;
+      aspect-ratio: 1;
+      margin-top: 21px;
+      border-radius: 50%;
+      background: #fff1b8;
+      box-shadow: 0 0 28px 18px #ffe6b69c;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: -25%;
+      width: 78%;
+      height: 44%;
+      border-radius: 55% 68% 0 0;
+      background: #bf6f86;
+    }
+
+    .hill.left { left: -12%; rotate: 12deg; }
+    .hill.right { right: -12%; rotate: -13deg; background: #a35076; }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 21px clamp(18px, 4vw, 29px) 23px;
+    }
+
+    h3 { font-size: clamp(23px, 4.4vw, 33px); }
+
+    .copy p {
+      margin: 10px 0 17px;
+      color: var(--muted);
+    }
+
+    .action {
+      margin-top: auto;
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 18px 0 30px;
+      border-top: 1px solid #e4c9c0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .collection { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Little Web <em>Surprises</em></h1>
+      <p>A collection of interactive greetings for people you love, from a good-morning hello to a little gift they can unwrap with a tap.</p>
+    </header>
+
+    <section aria-labelledby="collection-title">
+      <h2 id="collection-title">Pick a surprise</h2>
+      <ul class="collection">
+        <li>
+          <a class="card" href="./for-my-love.html">
+            <div class="art gift-art" aria-hidden="true">
+              <span class="heart one">♡</span>
+              <span class="heart two">♥</span>
+              <span class="heart three">♡</span>
+              <span class="gift-box"><span class="lid"></span></span>
+            </div>
+            <div class="copy">
+              <h3>For My Love</h3>
+              <p>Unwrap a gift to find a bouquet and a card with a Marathi love poem tucked inside.</p>
+              <span class="action">Open the gift <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="card" href="./good-morning-my-love.html">
+            <div class="art morning-art" aria-hidden="true">
+              <span class="heart one">♡</span>
+              <span class="heart two">♡</span>
+              <span class="sun"></span>
+              <span class="hill left"></span>
+              <span class="hill right"></span>
+            </div>
+            <div class="copy">
+              <h3>Good Morning, My Love</h3>
+              <p>Bring up the sunrise and send a warm good-morning wish in Marathi.</p>
+              <span class="action">Watch the sunrise <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </li>
+
+        <!-- Add a list item here for each new surprise. -->
+      </ul>
+    </section>
+  </main>
+
+  <footer>Each surprise is a single HTML page you can open or share on its own.</footer>
+</body>
+</html>
