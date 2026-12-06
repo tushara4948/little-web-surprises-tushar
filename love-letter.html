@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#321321">
+  <title>For My Dearest Jigu 💌</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #67253b;
+      --ink: #412832;
+      --rose-gold: #dba88e;
+      --ivory: #fff9ed;
+      --script: "Snell Roundhand", "Segoe Script", "Apple Chancery",
+        "URW Chancery L", Georgia, cursive;
+      --letter: "Noto Serif Devanagari", "Kohinoor Devanagari",
+        "Nirmala UI", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 50% 10%, #733c50, #321321 52%, #240e19);
+      color: var(--ivory);
+      font-family: var(--letter);
+    }
+
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #ffe0ae; outline-offset: 5px; }
+
+    .air {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .drift {
+      position: absolute;
+      top: -25px;
+      left: var(--x);
+      opacity: .44;
+      animation: drift var(--time) var(--delay) linear infinite;
+    }
+
+    .petal {
+      display: block;
+      width: var(--size);
+      height: calc(var(--size) * 1.3);
+      border-radius: 76% 24% 70% 30%;
+      background: linear-gradient(140deg, #f9bac2, #a9496e);
+    }
+
+    .tiny-heart { color: #f8b0c1; font-size: var(--size); }
+    @keyframes drift { to { transform: translate(48px, calc(100vh + 55px)) rotate(280deg); } }
+
+    main { position: relative; z-index: 1; }
+
+    .opening {
+      display: grid;
+      min-height: 100svh;
+      place-content: center;
+      justify-items: center;
+      padding: 55px 18px;
+      text-align: center;
+    }
+
+    .opening h1 {
+      margin: 0;
+      color: #ffeddf;
+      font: italic 400 clamp(37px, 8vw, 78px)/1.12 var(--script);
+      text-shadow: 0 0 36px #f7a7ae55;
+    }
+
+    .opening p {
+      margin: 15px 0 0;
+      color: #f6cbd1;
+      font: italic clamp(16px, 4vw, 21px)/1.5 Georgia, serif;
+    }
+
+    .envelope {
+      position: relative;
+      isolation: isolate;
+      width: min(72vw, 350px);
+      aspect-ratio: 1.53;
+      margin: 49px 0 31px;
+      perspective: 850px;
+      filter: drop-shadow(0 16px 30px #15040b8f);
+    }
+
+    .back, .flap, .pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px;
+    }
+
+    .back { background: #a96875; box-shadow: 0 0 60px #ffc0ab28; }
+
+    .note {
+      position: absolute;
+      z-index: 1;
+      inset: 9% 9% 6%;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e4bd99;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #fff9ee, #f0d9bd);
+      color: var(--wine);
+      font: italic clamp(20px, 5vw, 34px) var(--script);
+      transition: transform .87s .26s cubic-bezier(.18, .7, .25, 1);
+    }
+
+    .pocket {
+      z-index: 2;
+      clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(31deg, #d28f90, #f2c4b3 49%, #e0a0a4);
+    }
+
+    .flap {
+      z-index: 3;
+      clip-path: polygon(0 0, 100% 0, 50% 59%);
+      background: linear-gradient(#f8d6c5, #d89299);
+      transform-origin: top;
+      transition: transform .66s ease, z-index 0s .32s;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 45%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 45px;
+      aspect-ratio: 1;
+      border: 2px solid #bb697b;
+      border-radius: 47% 54% 45% 56%;
+      background: radial-gradient(circle at 33% 23%, #c2657b, #7c2949 74%);
+      color: #ffe0ca;
+      font: 21px Georgia, serif;
+      box-shadow: 0 3px 7px #54223565;
+      transform: translateX(-50%);
+      transition: opacity .25s, transform .35s;
+    }
+
+    .opening.unsealing .seal { opacity: 0; transform: translate(-50%, 8px) scale(.7); }
+    .opening.unsealing .flap { z-index: 0; transform: rotateX(178deg); }
+    .opening.unsealing .note { transform: translateY(-58%); }
+
+    .open-letter, .music {
+      border: 1px solid var(--rose-gold);
+      border-radius: 999px;
+      background: #722e49;
+      color: #fff6eb;
+      padding: 12px 22px;
+      font: 600 14px/1.35 system-ui, sans-serif;
+    }
+
+    .open-letter:hover, .music:hover { background: #8d3a59; }
+    .open-letter:disabled { cursor: default; }
+
+    .music {
+      position: fixed;
+      z-index: 3;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      min-height: 44px;
+      padding: 9px 15px;
+      background: #401827;
+      box-shadow: 0 3px 18px #210b1990;
+    }
+
+    .reading {
+      width: min(100% - 24px, 790px);
+      margin: 0 auto;
+      padding: 72px 0 36px;
+      animation: arrive .9s ease both;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(13px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .paper {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(35px, 7vw, 76px) clamp(20px, 7vw, 76px);
+      border: 1px solid #d4ab8d;
+      border-radius: 9px;
+      background:
+        radial-gradient(ellipse at 10% 0%, #f3dfcf 0%, transparent 27%),
+        repeating-linear-gradient(0deg, #713d2910 0 1px, transparent 1px 5px),
+        var(--ivory);
+      color: var(--ink);
+      box-shadow: 0 23px 70px #17071199;
+    }
+
+    .paper::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      border: 1px solid #dcbca6;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .letter-title {
+      margin: 0 0 30px;
+      color: var(--wine);
+      font-size: clamp(29px, 6vw, 49px);
+      font-weight: 600;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .letter-title:focus { outline: none; }
+
+    .text {
+      font-size: clamp(17px, 2.65vw, 21px);
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+
+    .text p { margin: 0 0 1.22em; }
+    .text strong { color: var(--wine); }
+
+    .text .moment {
+      margin: 1.45em 0;
+      padding: .7em .9em;
+      border-inline-start: 2px solid #b46a77;
+      border-radius: 0 8px 8px 0;
+      background: #f6e2de;
+      color: #702b42;
+      font-weight: 650;
+    }
+
+    .text mark {
+      padding: .08em .16em;
+      border-radius: 4px;
+      background: #f4d9db;
+      color: #702b42;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.75em 0;
+      color: #aa4961;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: #c99b91;
+    }
+
+    .divider span, .closing-heart {
+      display: inline-block;
+      animation: beat 3.5s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 55%, 100% { transform: scale(1); }
+      10%, 25% { transform: scale(1.13); }
+      17% { transform: scale(.98); }
+    }
+
+    .closing {
+      margin-top: 45px;
+      padding: 30px 6px 0;
+      border-top: 1px solid #dcbca6;
+      text-align: center;
+      color: var(--wine);
+    }
+
+    .closing-heart {
+      color: #a34262;
+      font: 43px/1 Georgia, serif;
+    }
+
+    .closing h2 {
+      margin: 12px 0;
+      font: italic 400 clamp(34px, 7vw, 59px)/1.15 var(--script);
+      text-wrap: balance;
+    }
+
+    .closing p { margin: 10px 0; font-size: clamp(17px, 3.5vw, 22px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .air { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="air" aria-hidden="true"></div>
+  <button class="music" type="button" aria-pressed="false" hidden>♫ Play music</button>
+  <audio id="background-music" src="./Tu_Hai_Kya_Mere_Liye.mp3" loop preload="none"></audio>
+
+  <main>
+    <section class="opening" aria-labelledby="dedication">
+      <h1 id="dedication" lang="en">For My Dearest Jigu ❤️</h1>
+      <p>Ek chhoti si surprise aahe tuzyasathi…</p>
+      <div class="envelope" aria-hidden="true">
+        <div class="back"></div>
+        <div class="note">Jigu ♡</div>
+        <div class="pocket"></div>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+      </div>
+      <button class="open-letter" type="button" lang="en">Open Your Love Letter 💌</button>
+    </section>
+
+    <section class="reading" aria-labelledby="letter-title" hidden>
+      <article class="paper">
+        <h1 class="letter-title" id="letter-title" tabindex="-1">माझी प्रिय जिगू 💕</h1>
+        <div class="text">
+          <p>खरं बघितलं तर तुझ्या handwritten letter चं उत्तर मीसुद्धा handwritten letter देऊनच द्यायला हवं होतं…</p>
+
+          <p>पण मी कधी लिहिणार आणि कधी तुला देणार, हे खरंच माहीत नाही…</p>
+
+          <p>मला फक्त माझ्या मनातल्या भावना तुझ्यापर्यंत पोहोचवायच्या आहेत… आणि एका Software Engineer च्या भावना यापेक्षा अधिक better पद्धतीने कशा पोहोचू शकतील ना… 😄</p>
+
+          <p>म्हणून हा digital letter…</p>
+
+          <p>पण एक गोष्ट नक्की… यातले शब्द जरी digital असले, तरी प्रत्येक शब्द माझ्या मनातला आहे आणि प्रत्येक भावना अगदी मनापासून आहे…</p>
+
+          <p lang="en">So, please accept this… ❤️</p>
+
+          <p lang="en">First of all, I love you too much. More than I can think…</p>
+
+          <p>मी पण माझ्या आयुष्यात पहिल्यांदाच प्रेमपत्र लिहितोय आणि खरं सांगायचं तर मनानेसुद्धा पहिल्यांदाच काहीतरी लिहित आहे. काय लिहू, तेच कळत नाहीये. पण हो, एक गोष्ट नक्की की जे काही लिहितोय, ते मनापासून आहे आणि माझ्या मनातलं आहे.</p>
+
+          <p>आणि हो, हे फक्त प्रेमपत्र नाही, तर एक confession पण आहे… जे मी कदाचित बोलताना सांगू शकेन की नाही, माहीत नाही… म्हणून पत्रामध्ये लिहितोय…</p>
+
+          <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+          <p>मी नेहमी विचार करायचो की मला कशी मुलगी मिळेल, तिला मी आवडेन की नाही, तिचं माझ्यावर प्रेम असेल की नाही, ती माझ्या घरात settle होईल की नाही, etc., etc., etc…</p>
+
+          <p>पण आधीपासूनच माझ्या अपेक्षा थोड्या जास्तच होत्या, असं मला वाटतं… Actually, माझ्या दोन प्रकारच्या अपेक्षा होत्या. एक compatibility आणि दुसरी personally look-wise.</p>
+
+          <p>First look ची गोष्ट करायची झाली, तर मी ज्या प्रकारे college life आणि corporate मध्ये राहिलो आणि आजूबाजूच्या मुलींना पाहिलं, त्याप्रमाणे मी माझी dream wife imagine केली होती.</p>
+
+          <p>मला मुलींमध्ये सर्वात आधी कोणती गोष्ट attract करत असेल, तर ती म्हणजे त्यांचे केस. I like girls with long, silky and straight hair… असे केस पाहिले ना, की लगेच मला feeling यायची 😂… पण तेव्हा मी single होतो आणि माझ्या आजूबाजूला प्रेम शोधत होतो.</p>
+
+          <p>त्यानंतर मला अशी मुलगी हवी होती जी slim असेल. Not because slim girls look beautiful, पण मी slim आहे म्हणून मला शोभेल अशी…</p>
+
+          <p>दुसरी माझी अपेक्षा होती compatibility. तर मला अशी मुलगी हवी होती की जिच्यात आणि माझ्यात जास्तीत जास्त तीन वर्षांचं अंतर असेल, किमान bachelor's degree झालेली असेल, नोकरी करणारी असेल आणि IT मध्ये असेल तर best…</p>
+
+          <p>शिवाय माझ्या घरात ती adjust होईल की नाही, ही भीती तर मला नेहमीच असायची…</p>
+
+          <p>जेव्हा तुझा Bio-Data आला आणि मी पहिल्यांदा पाहिला, तेव्हा सुरुवातीला तर मी काहीच response दिला नाही. मग मला जेव्हा परत विचारलं, तेव्हा honestly मी आधी थेट नाहीच म्हटलं होतं.</p>
+
+          <p>Because तू माझ्या expectations प्रमाणे नव्हतीस… Chubby girl with curly hair…</p>
+
+          <p>मी literally तुला नाही म्हणायची कारणं शोधत होतो आणि मम्मीलासुद्धा जवळजवळ convince केलं होतं मी…</p>
+
+          <p>पण मग मी दुसरी बाजू पाहिली… Compatibility expectations वाली…</p>
+
+          <p>आणि त्या दृष्टीने तू perfect होतीस… Now I got completely confused… पण बोलायचं कोणाशी?</p>
+
+          <p>मग मी किंजल आणि दीपालीसोबत बोललो आणि तुला LinkedIn वर message केला.</p>
+
+          <p>तेव्हा तू ज्या प्रकारे बोलत होतीस… त्यावरून हळूहळू होकाराचं पारडं जड व्हायला लागलं… आणि मी अजूनच confused होत होतो…</p>
+
+          <p lang="en">Looks and Compatibility…</p>
+
+          <p>मग मी विचार केला की समजा हिला मी नाही म्हटलं आणि नंतर जी मुलगी आली, ती भले कितीही सुंदर असली, पण तिच्यात compatibility च नसेल, तर त्या beauty चं मी काय करणार?</p>
+
+          <p>मग मी मम्मीला call लावला आणि होकार सांगितला…</p>
+
+          <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+          <p>मग सुरू झालं एक नवीन chapter…</p>
+
+          <p>आपण बोलायला लागलो आणि तुझं बोलणं मला इतकं convincing वाटायला लागलं की कधी तुझ्या प्रेमात पडलो, हे मला कळलंच नाही…</p>
+
+          <p class="moment">तू exactly तशीच आहेस जशी मला हवी होतीस…</p>
+
+          <p>तुझं बोलणं, तुझा स्वभाव, तुझं cute smile, तुझी समजूतदार बाजू, तुझी चिडखोर बाजू, तुझा तो cute आवाज आणि तुझं ते धाडस…</p>
+
+          <p>तू जेव्हा मला मामा (तुझे पप्पा) यांच्या hospitalization ची गोष्ट सांगितलीस, तेव्हा माझ्या मनात एक विश्वास निर्माण झाला की मी नसतानाही माझ्या आई-बाबांची मनापासून काळजी घेणारी मुलगी मला भेटली आहे…</p>
+
+          <p>आणि तिथे मला माझा decision 100% बरोबर वाटला…</p>
+
+          <p>आणि त्याच वेळी मी पूर्णपणे clear झालो की मला हीच हवी होती आणि हीच मिळाली…</p>
+
+          <p class="moment" lang="en">Thanks to Mahadev. 🙏</p>
+
+          <p>मला माहीत आहे, थोडं जास्तच लांबतंय, पण मला जे सांगायचंय ते थोडक्यात संपवणं शक्य नाही…</p>
+
+          <p>नंतर आपण बोलत राहिलो, message वर, call वर आणि mostly video call वर…</p>
+
+          <p>मी जितकं तुझ्यासोबत बोलतो, तितकंच तुझ्यावर आणखी प्रेम करू लागतो… आणि हे प्रेम दिवसेंदिवस वाढतच जातं…</p>
+
+          <div class="divider" aria-hidden="true"><span>♥</span></div>
+
+          <p lang="en"><strong>Jigu, My Love,</strong></p>
+
+          <p>तुझी खूप काही स्वप्नं असतील, खूप काही अपेक्षा असतील. तू तुझ्या married life बद्दल, तुझ्या husband बद्दल खूप काही विचार करून ठेवलं असेल…</p>
+
+          <p>आणि मी प्रयत्न करेन की तुला प्रत्येक आनंद देऊ शकेन…</p>
+
+          <p lang="en">I’ll try my best to give you everything you deserve and everything you dreamed of…</p>
+
+          <p>मला नाही माहीत मी काय करू शकेन आणि काय नाही… मला नाही माहीत काय शक्य होईल आणि काय नाही… पण मी तुझ्यासाठी जेवढं शक्य होईल तेवढं नक्कीच try करेन…</p>
+
+          <p>आणि कदाचित तुझ्यासोबतच माझ्याही मनातल्या काही इच्छा पूर्ण होतील…</p>
+
+          <p>मला एकच गोष्टीची थोडी भीती वाटते, ती म्हणजे माझ्या financial condition आणि काटकसरीमुळे माझ्या बायकोच्या इच्छा अपूर्ण राहायला नकोत…</p>
+
+          <p class="moment">मला पण माझ्या गौराईला फक्त खुश बघायचं आहे…</p>
+
+          <p>मी तुला खूप हैराण करतो ना… Family time मध्ये पण तुला space नाही मिळत… तुला दोन्हीकडे manage करायला problem होत असेल ना…</p>
+
+          <p>I know I should give you your space, but मला नाही राहवत गं बाळा तुझ्याशिवाय…</p>
+
+          <p>म्हणून नेहमी तुझ्यासोबत बोलावंसं वाटतं… नुसतं तुला पाहिलं किंवा तुझा आवाज ऐकला ना, तरी मला relax feel होतं…</p>
+
+          <p><em lang="hi-Latn">Hame to aapki awaaz se bhi mohabbat hai… To socho aapse kitni hogi…</em> ❤️</p>
+
+          <p>याहून जास्त काय लिहू… Letter लिहायचंय… book नाही 😂 म्हणून जास्त काही लिहीत नाही…</p>
+
+          <p>बस एवढंच सांगेन की <mark lang="hi"><strong>बेइंतहा मोहब्बत है आपसे…</strong> ❤️</mark></p>
+
+          <p lang="en"><strong>I Love You, I miss you, I want you, I need you…</strong></p>
+
+          <p>तुझा आणि फक्त तुझाच,</p>
+
+          <p><strong>तुषार (आहो, साहेब)</strong> ❤️</p>
+        </div>
+
+        <footer class="closing">
+          <span class="closing-heart" aria-hidden="true">♥</span>
+          <h2 lang="en">I Love You, Jigu! ❤️</h2>
+          <p>तुझा आणि फक्त तुझाच…</p>
+          <p><strong>तुषार (आहो, साहेब)</strong></p>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const opening = document.querySelector('.opening');
+    const openButton = document.querySelector('.open-letter');
+    const reading = document.querySelector('.reading');
+    const title = document.querySelector('.letter-title');
+    const music = document.querySelector('.music');
+    const air = document.querySelector('.air');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    
+
+    for (let index = 0; index < 14; index++) {
+      const particle = document.createElement('span');
+      const isHeart = index % 4 === 0;
+      particle.className = isHeart ? 'drift tiny-heart' : 'drift petal';
+      particle.textContent = isHeart ? '♥' : '';
+      particle.style.setProperty('--x', (index * 37 + 8) % 98 + '%');
+      particle.style.setProperty('--size', 7 + index * 3 % 11 + 'px');
+      particle.style.setProperty('--time', 12 + index * 7 % 13 + 's');
+      particle.style.setProperty('--delay', -(index * 3 % 19) + 's');
+      air.append(particle);
+    }
+
+    openButton.addEventListener('click', () => {
+      openButton.disabled = true;
+      opening.classList.add('unsealing');
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          music.textContent = '♫ Pause music';
+          music.setAttribute('aria-pressed', 'true');
+        }).catch(() => {
+          music.textContent = '♫ Play music';
+        });
+      }
+
+      setTimeout(() => {
+        opening.hidden = true;
+        reading.hidden = false;
+        music.hidden = false;
+        window.scrollTo(0, 0);
+        title.focus({ preventScroll: true });
+      }, reducedMotion.matches ? 0 : 1180);
+    });
+
+    const audio = document.querySelector('#background-music');
+    audio.volume = 0.25;
+
+    music.addEventListener('click', async () => {
+      if (!audio.paused) {
+        audio.pause();
+        music.textContent = '♫ Play music';
+        music.setAttribute('aria-pressed', 'false');
+        return;
+      }
+
+      try {
+        await audio.play();
+        music.textContent = '♫ Pause music';
+        music.setAttribute('aria-pressed', 'true');
+      } catch {
+        music.textContent = '♫ Try playing music again';
+      }
+    });
+  </script>
+</body>
+</html>
